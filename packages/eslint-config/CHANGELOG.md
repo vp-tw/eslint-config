@@ -1,5 +1,11 @@
 # @vp-tw/eslint-config
 
+## 3.0.3
+
+### Patch Changes
+
+- 76abe2f: Update consumer guidance for the glob and minimatch advisories, including the glob entry-point patch required to use the resolved minimatch.
+
 ## 3.0.2
 
 ### Patch Changes
