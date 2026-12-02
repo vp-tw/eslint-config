@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { createRequire, registerHooks } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -25,7 +25,11 @@ try {
     "unified-engine",
   ]) {
     const parentRequire = createRequire(transitiveRequire.resolve(parent));
+    assert.equal(parentRequire.resolve("glob"), parentRequire.resolve("glob/raw"), parent);
+    const globRequire = createRequire(parentRequire.resolve("glob"));
+    assert.equal(globRequire("minimatch/package.json").version, "11.0.9", parent);
     const glob = parentRequire("glob");
+    assert.ok(require.cache[globRequire.resolve("minimatch")], parent);
     const expected = ["nested/two.txt", "one.txt"];
     assert.deepEqual(glob.sync("**/*.txt", { cwd: fixture }).sort(), expected, parent);
     assert.deepEqual(glob.sync("**/*.missing", { cwd: fixture }), [], parent);
@@ -34,6 +38,34 @@ try {
     }
     console.log(`${parent}: glob matches and missing-file result preserved`);
   }
+
+  // unified-engine imports glob as ESM. Trace its actual import separately from require().
+  const esmEdges = [];
+  const hooks = registerHooks({
+    resolve(specifier, context, nextResolve) {
+      const result = nextResolve(specifier, context);
+      if (specifier === "glob" || specifier === "minimatch") {
+        esmEdges.push({ parent: context.parentURL, url: result.url });
+      }
+      return result;
+    },
+  });
+  try {
+    await import(transitiveRequire.resolve("unified-engine"));
+  } finally {
+    hooks.deregister();
+  }
+  assert.ok(
+    esmEdges.some(
+      ({ parent, url }) =>
+        parent.includes("/unified-engine/") && url.endsWith("/glob/dist/esm/index.js"),
+    ),
+  );
+  assert.ok(
+    esmEdges.some(
+      ({ parent, url }) => parent.includes("/glob/dist/esm/") && url.includes("/minimatch@11.0.9/"),
+    ),
+  );
 
   const commitizen = require("commitizen");
   await writeFile(path.join(fixture, ".czrc"), JSON.stringify({ path: "fixture-adapter" }));
