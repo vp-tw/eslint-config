@@ -178,7 +178,7 @@ overrides:
   glob@7.2.3 || 10.5.0: 14.0.6
   katex@0.16.47: 0.18.2
   launch-editor@2.14.1: 2.14.2
-  minimatch@<=11.0.9: 11.0.9
+  minimatch@<=11.0.10: 11.0.10
   postcss-selector-parser@7.1.5: 7.1.6
   shell-quote@1.10.0: 1.11.0
   smol-toml@1.8.0: 1.9.0
@@ -4866,8 +4866,8 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
-  minimatch@11.0.9:
-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -7418,7 +7418,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
-      minimatch: 11.0.9
+      minimatch: 11.0.10
     transitivePeerDependencies:
       - supports-color
 
@@ -7602,7 +7602,7 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 2.0.0
       glob: 14.0.6(patch_hash=d8cdccb9238222bf8cb2083d825d769be44e443b20c053fb38d44637ee6b9fca)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       read-package-json-fast: 3.0.2
 
   '@npmcli/name-from-folder@2.0.0': {}
@@ -8285,7 +8285,7 @@ snapshots:
       '@typescript-eslint/types': 8.69.0
       '@typescript-eslint/visitor-keys': 8.69.0
       debug: 4.4.3
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -9839,7 +9839,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -10086,7 +10086,7 @@ snapshots:
 
   glob@14.0.6(patch_hash=d8cdccb9238222bf8cb2083d825d769be44e443b20c053fb38d44637ee6b9fca):
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -11133,7 +11133,7 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  minimatch@11.0.9:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
@@ -11239,7 +11239,7 @@ snapshots:
       chalk: 2.4.2
       cross-spawn: 6.0.10
       memorystream: 0.3.1
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       pidtree: 0.3.1
       read-pkg: 3.0.0
       shell-quote: 1.11.0
