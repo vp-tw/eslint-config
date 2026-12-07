@@ -1,5 +1,11 @@
 # @vp-tw/eslint-config
 
+## 3.0.4
+
+### Patch Changes
+
+- 339d3de: Update the consumer installation guidance to resolve minimatch to 11.0.10 with the existing glob entry-point patch.
+
 ## 3.0.3
 
 ### Patch Changes
