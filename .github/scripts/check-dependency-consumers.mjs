@@ -27,7 +27,7 @@ try {
     const parentRequire = createRequire(transitiveRequire.resolve(parent));
     assert.equal(parentRequire.resolve("glob"), parentRequire.resolve("glob/raw"), parent);
     const globRequire = createRequire(parentRequire.resolve("glob"));
-    assert.equal(globRequire("minimatch/package.json").version, "11.0.9", parent);
+    assert.equal(globRequire("minimatch/package.json").version, "11.0.10", parent);
     const glob = parentRequire("glob");
     assert.ok(require.cache[globRequire.resolve("minimatch")], parent);
     const expected = ["nested/two.txt", "one.txt"];
@@ -63,7 +63,8 @@ try {
   );
   assert.ok(
     esmEdges.some(
-      ({ parent, url }) => parent.includes("/glob/dist/esm/") && url.includes("/minimatch@11.0.9/"),
+      ({ parent, url }) =>
+        parent.includes("/glob/dist/esm/") && url.includes("/minimatch@11.0.10/"),
     ),
   );
 

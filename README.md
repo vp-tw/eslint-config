@@ -24,9 +24,10 @@ pnpm i -D eslint @antfu/eslint-config @vp-tw/eslint-config
 
 ### Dependency resolution
 
-This workspace uses glob 14.0.6 and minimatch 11.0.9 to address the
-[glob advisory](https://github.com/advisories/GHSA-qxr8-q827-836c) and
-[minimatch advisory](https://github.com/advisories/GHSA-cf2h-pxjq-68xw).
+This workspace uses glob 14.0.6 and minimatch 11.0.10 to address the
+[glob advisory](https://github.com/advisories/GHSA-qxr8-q827-836c), the
+[earlier minimatch advisory](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), and the
+[minimatch shared-cache advisory](https://github.com/advisories/GHSA-3924-r96c-gp9w).
 The glob patch routes its default CommonJS and ES module entry points to the
 upstream `glob/raw` implementation, which loads minimatch from the lockfile.
 The default bundles in this glob release embed an older minimatch.
@@ -38,7 +39,7 @@ into their own workspace, apply the following pnpm settings, and regenerate thei
 ```yaml
 overrides:
   glob@7.2.3 || 10.5.0: 14.0.6
-  minimatch@<=11.0.9: 11.0.9
+  minimatch@<=11.0.10: 11.0.10
 
 patchedDependencies:
   glob@14.0.6: patches/glob@14.0.6.patch
