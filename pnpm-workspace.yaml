@@ -24,7 +24,7 @@ catalog:
   "@vp-tw/tsconfig": ^5.0.1
   commitizen: ^4.3.2
   cspell: ^10.2.0
-  es-toolkit: ^1.52.0
+  es-toolkit: ^1.53.1
   eslint: ^10.9.1
   eslint-config-prettier: ^10.1.8
   eslint-flat-config-utils: ^3.2.0
